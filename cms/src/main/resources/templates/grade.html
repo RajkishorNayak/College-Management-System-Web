@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Grade Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h1>Grade Management</h1>
+    <button id="addGradeBtn">Add Grade</button>
+    <table id="gradeTable" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student ID</th>
+                <th>Exam ID</th>
+                <th>Marks Obtained</th>
+                <th>Letter Grade</th>
+                <th>Grade Point</th>
+                <th>Remarks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Grade rows will be populated here by JS -->
+        </tbody>
+    </table>
+
+    <!-- Grade Form Modal -->
+    <div id="gradeFormModal" style="display:none;">
+        <h2 id="formTitle">Add Grade</h2>
+        <form id="gradeForm">
+            <input type="hidden" id="gradeId" />
+            <label for="studentId">Student ID:</label>
+            <input type="number" id="studentId" required /><br/>
+            <label for="examId">Exam ID:</label>
+            <input type="number" id="examId" required /><br/>
+            <label for="marksObtained">Marks Obtained:</label>
+            <input type="number" step="0.01" id="marksObtained" required /><br/>
+            <label for="letterGrade">Letter Grade:</label>
+            <input type="text" id="letterGrade" readonly /><br/>
+            <label for="gradePoint">Grade Point:</label>
+            <input type="number" step="0.01" id="gradePoint" readonly /><br/>
+            <label for="remarks">Remarks:</label>
+            <input type="text" id="remarks" /><br/>
+            <button type="submit" id="saveBtn">Save</button>
+            <button type="button" id="cancelBtn">Cancel</button>
+        </form>
+    </div>
+
+    <script th:src="@{/js/grade-management.js}"></script>
+</body>
+</html>

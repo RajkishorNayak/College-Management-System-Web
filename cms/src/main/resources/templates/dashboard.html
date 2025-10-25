@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - College Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .dashboard-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 15px;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        .quick-action-btn {
+            border-radius: 10px;
+            padding: 15px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s;
+        }
+        .quick-action-btn:hover {
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-graduation-cap me-2"></i>
+                College Management System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/courses">
+                            <i class="fas fa-book me-1"></i>Courses
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/attendance">
+                            <i class="fas fa-calendar-check me-1"></i>Attendance
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/grades">
+                            <i class="fas fa-chart-line me-1"></i>Grades
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/exams">
+                            <i class="fas fa-clipboard-list me-1"></i>Exams
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/fees">
+                            <i class="fas fa-dollar-sign me-1"></i>Fees
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i>
+                            <span id="username">User</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-1"></i>Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid py-4">
+        <!-- Welcome Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card shadow">
+                    <div class="card-body">
+                        <h1 class="card-title mb-1">
+                            <i class="fas fa-tachometer-alt text-primary me-2"></i>
+                            Welcome to Dashboard
+                        </h1>
+                        <p class="text-muted mb-0">
+                            <span id="welcomeMessage">Welcome back!</span> 
+                            Today is <span id="currentDate"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4" id="statsSection">
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card stat-card shadow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-2x mb-3"></i>
+                        <h3 class="mb-1" id="totalStudents">0</h3>
+                        <p class="mb-0">Total Students</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card stat-card shadow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chalkboard-teacher fa-2x mb-3"></i>
+                        <h3 class="mb-1" id="totalFaculty">0</h3>
+                        <p class="mb-0">Faculty Members</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card stat-card shadow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-book fa-2x mb-3"></i>
+                        <h3 class="mb-1" id="totalCourses">0</h3>
+                        <p class="mb-0">Active Courses</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card stat-card shadow">
+                    <div class="card-body text-center">
+                        <i class="fas fa-clipboard-list fa-2x mb-3"></i>
+                        <h3 class="mb-1" id="upcomingExams">0</h3>
+                        <p class="mb-0">Upcoming Exams</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card shadow">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-bolt text-warning me-2"></i>
+                            Quick Actions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="quickActionsSection">
+                            <!-- Quick actions will be populated by JavaScript based on user role -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card dashboard-card shadow">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock text-info me-2"></i>
+                            Recent Activities
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentActivities">
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-spinner fa-spin fa-2x mb-3"></i>
+                                <p>Loading recent activities...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card dashboard-card shadow">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-calendar text-success me-2"></i>
+                            Upcoming Events
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="upcomingEvents">
+                            <div class="text-center text-muted py-4">
+                                <i class="fas fa-calendar-alt fa-2x mb-3"></i>
+                                <p>No upcoming events</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check authentication
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        
+        if (!token) {
+            window.location.href = '/login';
+        }
+        
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
+        
+        // Set username
+        if (user.username) {
+            document.getElementById('username').textContent = user.username;
+            document.getElementById('welcomeMessage').textContent = `Welcome back, ${user.username}!`;
+        }
+        
+        // Load dashboard data based on user role
+        loadDashboardData();
+        
+        function loadDashboardData() {
+            const roles = user.roles || [];
+            
+            // Load quick actions based on role
+            loadQuickActions(roles);
+            
+            // Load statistics (mock data for now)
+            loadStatistics();
+            
+            // Load recent activities
+            loadRecentActivities();
+        }
+        
+        function loadQuickActions(roles) {
+            const quickActionsSection = document.getElementById('quickActionsSection');
+            let actions = [];
+            
+            if (roles.includes('ROLE_ADMIN')) {
+                actions = [
+                    { icon: 'fas fa-user-plus', title: 'Add User', link: '/admin/users/add', color: 'primary' },
+                    { icon: 'fas fa-book-plus', title: 'Add Course', link: '/admin/courses/add', color: 'success' },
+                    { icon: 'fas fa-chart-bar', title: 'Reports', link: '/admin/reports', color: 'info' },
+                    { icon: 'fas fa-cog', title: 'Settings', link: '/admin/settings', color: 'secondary' }
+                ];
+            } else if (roles.includes('ROLE_FACULTY')) {
+                actions = [
+                    { icon: 'fas fa-calendar-check', title: 'Mark Attendance', link: '/faculty/attendance', color: 'primary' },
+                    { icon: 'fas fa-edit', title: 'Enter Grades', link: '/faculty/grades', color: 'success' },
+                    { icon: 'fas fa-clipboard-list', title: 'Create Exam', link: '/faculty/exams/create', color: 'warning' },
+                    { icon: 'fas fa-users', title: 'View Students', link: '/faculty/students', color: 'info' }
+                ];
+            } else {
+                actions = [
+                    { icon: 'fas fa-book', title: 'My Courses', link: '/student/courses', color: 'primary' },
+                    { icon: 'fas fa-chart-line', title: 'My Grades', link: '/student/grades', color: 'success' },
+                    { icon: 'fas fa-calendar-check', title: 'Attendance', link: '/student/attendance', color: 'info' },
+                    { icon: 'fas fa-dollar-sign', title: 'Fee Status', link: '/student/fees', color: 'warning' }
+                ];
+            }
+            
+            quickActionsSection.innerHTML = actions.map(action => `
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <a href="${action.link}" class="quick-action-btn bg-${action.color} text-white">
+                        <div class="text-center">
+                            <i class="${action.icon} fa-2x mb-2"></i>
+                            <h6 class="mb-0">${action.title}</h6>
+                        </div>
+                    </a>
+                </div>
+            `).join('');
+        }
+        
+        function loadStatistics() {
+            // Mock data - in real implementation, fetch from API
+            document.getElementById('totalStudents').textContent = '1,234';
+            document.getElementById('totalFaculty').textContent = '89';
+            document.getElementById('totalCourses').textContent = '156';
+            document.getElementById('upcomingExams').textContent = '12';
+        }
+        
+        function loadRecentActivities() {
+            // Mock data - in real implementation, fetch from API
+            const activities = [
+                { icon: 'fas fa-user-plus text-success', text: 'New student John Doe registered', time: '2 hours ago' },
+                { icon: 'fas fa-book text-primary', text: 'Course "Data Structures" updated', time: '4 hours ago' },
+                { icon: 'fas fa-calendar-check text-info', text: 'Attendance marked for CS101', time: '6 hours ago' },
+                { icon: 'fas fa-clipboard-list text-warning', text: 'Midterm exam scheduled', time: '1 day ago' }
+            ];
+            
+            document.getElementById('recentActivities').innerHTML = activities.map(activity => `
+                <div class="d-flex align-items-center mb-3">
+                    <div class="me-3">
+                        <i class="${activity.icon}"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <p class="mb-0">${activity.text}</p>
+                        <small class="text-muted">${activity.time}</small>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login';
+        }
+    </script>
+</body>
+</html>

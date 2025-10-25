@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Enrollment Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h1>Enrollment Management</h1>
+    <button id="addEnrollmentBtn">Add Enrollment</button>
+    <table id="enrollmentTable" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student ID</th>
+                <th>Course ID</th>
+                <th>Enrollment Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Enrollment rows will be populated here by JS -->
+        </tbody>
+    </table>
+
+    <!-- Enrollment Form Modal -->
+    <div id="enrollmentFormModal" style="display:none;">
+        <h2 id="formTitle">Add Enrollment</h2>
+        <form id="enrollmentForm">
+            <input type="hidden" id="enrollmentId" />
+            <label for="studentId">Student ID:</label>
+            <input type="number" id="studentId" required /><br/>
+            <label for="courseId">Course ID:</label>
+            <input type="number" id="courseId" required /><br/>
+            <label for="enrollmentDate">Enrollment Date:</label>
+            <input type="date" id="enrollmentDate" required /><br/>
+            <label for="status">Status:</label>
+            <select id="status" required>
+                <option value="ACTIVE">Active</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="DROPPED">Dropped</option>
+            </select><br/>
+            <button type="submit" id="saveBtn">Save</button>
+            <button type="button" id="cancelBtn">Cancel</button>
+        </form>
+    </div>
+
+    <script th:src="@{/js/enrollment-management.js}"></script>
+</body>
+</html>
